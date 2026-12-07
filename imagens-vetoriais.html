@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imagens Vetoriais</title>
+  <link rel="stylesheet" href="style/style.css" />
+</head>
+<body>
+  <header class="topo">
+    <span class="marca">SM</span>
+    <nav class="menu">
+      <a href="index.html">Sistemas Multimídia</a>
+      <a href="imagens-matriciais.html">Imagens Matriciais</a>
+      <a href="imagens-vetoriais.html">Imagens Vetoriais</a>
+      <a href="audio.html">Áudio</a>
+      <a href="musica.html">Música</a>
+      <a href="video.html">Vídeo</a>
+      <a href="animacao.html">Animação</a>
+      <a href="quizz.html">Quizz</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>IMAGENS VETORIAIS</h1>
+
+    <section class="bloco-texto">
+      <p>
+        Imagens vetoriais representam desenhos por meio de entidades geométricas — como pontos, linhas, curvas e polígonos — descritas matematicamente. Em vez de depender de uma grade fixa de pixels, o sistema recalcula as formas na hora da exibição, permitindo escalar a imagem para qualquer tamanho sem perder definição.
+      </p>
+    </section>
+
+    <section class="grade-3">
+      <article class="card">
+        <div class="circulo"><img src="midia/vetorial-1.svg" alt="Imagem Vetorial 1" /></div>
+        <p>Imagem matricial Lista convertida pelo software Inkscpace pelo método traçar linha central</p>
+      </article>
+      <article class="card">
+        <div class="circulo"><img src="midia/vetorial-2.svg" alt="Imagem Vetorial 2" /></div>
+        <p>Imagem matricial Orquídia convertida pelo software Inkscpace por métodos diversos</p>
+      </article>
+      <article class="card">
+        <div class="circulo"><img src="midia/vetorial-3.svg" alt="Imagem Vetorial 3" /></div>
+        <p>Imagem matricial Veículos convertida pelo software Inkscpace pelo método multicolorido</p>
+      </article>
+    </section>
+  </main>
+
+  <div id="modalImagem" class="modal">
+    <div class="modal-caixa">
+      <img id="imgAmpliada" src="" alt="" />
+      <p id="legendaImagem"></p>
+      <button id="fecharModal" type="button" class="btn-acao alerta">Fechar</button>
+    </div>
+  </div>
+
+  <script src="script/app.js" defer></script>
+</body>
+</html>

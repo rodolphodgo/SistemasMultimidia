@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animação</title>
+  <link rel="stylesheet" href="style/style.css" />
+</head>
+<body>
+  <header class="topo">
+    <span class="marca">SM</span>
+    <nav class="menu">
+      <a href="index.html">Sistemas Multimídia</a>
+      <a href="imagens-matriciais.html">Imagens Matriciais</a>
+      <a href="imagens-vetoriais.html">Imagens Vetoriais</a>
+      <a href="audio.html">Áudio</a>
+      <a href="musica.html">Música</a>
+      <a href="video.html">Vídeo</a>
+      <a href="animacao.html">Animação</a>
+      <a href="quizz.html">Quizz</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>ANIMAÇÃO</h1>
+
+    <section class="bloco-texto">
+      <p>
+        A animação cria a ilusão de movimento por meio da variação gradual de posição, escala, rotação, forma ou opacidade ao longo do tempo. Em sistemas multimídia, ela pode ser construída quadro a quadro, por interpolação entre estados (keyframes) ou gerada dinamicamente por código e vetores.
+      </p>
+    </section>
+
+    <section class="grade-3">
+      <article class="card">
+        <div class="circulo">
+          <svg class="animacao-cena" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retângulo marrom, círculo verde e círculo laranja com clareamento final">
+            <style>
+              .animacao-cena {
+                width: 100%;
+                height: 100%;
+                display: block;
+              }
+
+              /* Ciclo total de 4.2s: anima até ~3.2s e descansa até 4.2s antes de repetir */
+              .cena-completa {
+                animation: clarear-tudo 4.2s ease-out infinite;
+              }
+
+              .retangulo-marrom {
+                animation: entrar-retangulo 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+              }
+
+              .circulo-verde {
+                transform-box: fill-box;
+                transform-origin: center;
+                animation: crescer-circulo-verde 4.2s ease-out infinite;
+              }
+
+              .circulo-laranja {
+                animation: entrar-circulo-laranja 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+              }
+
+              @keyframes entrar-retangulo {
+                0% {
+                  transform: translateY(160px);
+                  opacity: 0;
+                }
+                24%, 92% {
+                  transform: translateY(0);
+                  opacity: 1;
+                }
+                100% {
+                  transform: translateY(160px);
+                  opacity: 0;
+                }
+              }
+
+              @keyframes crescer-circulo-verde {
+                0%, 24% {
+                  transform: scale(0.05);
+                  opacity: 0;
+                }
+                43%, 92% {
+                  transform: scale(1);
+                  opacity: 0.85;
+                }
+                100% {
+                  transform: scale(0.05);
+                  opacity: 0;
+                }
+              }
+
+              @keyframes entrar-circulo-laranja {
+                0%, 43% {
+                  transform: translateY(150px);
+                  opacity: 0;
+                }
+                60%, 92% {
+                  transform: translateY(0);
+                  opacity: 0.9;
+                }
+                100% {
+                  transform: translateY(150px);
+                  opacity: 0;
+                }
+              }
+
+              @keyframes clarear-tudo {
+                0%, 57% {
+                  filter: brightness(1);
+                }
+                76%, 92% {
+                  filter: brightness(1.35);
+                }
+                100% {
+                  filter: brightness(1);
+                }
+              }
+            </style>
+
+            <g class="cena-completa">
+              <!-- Base = 36, Altura = 76; topo em y="100" (centro vertical do viewBox 200x200) -->
+              <rect class="retangulo-marrom" x="82" y="100" width="36" height="76" rx="4" fill="#7c4a2d" />
+
+              <!-- Raio = 36 => diâmetro = 72 (o dobro da base 36), centrado em (100, 100) -->
+              <circle class="circulo-verde" cx="100" cy="100" r="36" fill="#22c55e" />
+
+              <!-- Ao lado (x="138") e um pouco acima do centro (y="82") -->
+              <circle class="circulo-laranja" cx="138" cy="82" r="22" fill="#f97316" opacity="0" />
+            </g>
+          </svg>
+        </div>
+        <p>Árvore abstrata</p>
+      </article>
+
+      <article class="card">
+        <div class="circulo">
+          <svg class="animacao-buraco-negro" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Buraco negro com círculos vermelhos, pretos, azuis e marrons">
+            <style>
+              .animacao-buraco-negro {
+                width: 100%;
+                height: 100%;
+                display: block;
+              }
+
+              .anel-externo {
+                transform-origin: 100px 100px;
+                animation: girar-horario 8s linear infinite;
+              }
+
+              .anel-interno {
+                transform-origin: 100px 100px;
+                animation: girar-antihorario 5s linear infinite;
+              }
+
+              .nucleo-buraco {
+                transform-origin: 100px 100px;
+                animation: pulsar-nucleo 2.6s ease-in-out infinite;
+              }
+
+              .particula-atracao-1 {
+                transform-origin: 100px 100px;
+                animation: espiral-1 3.4s ease-in-out infinite;
+              }
+
+              .particula-atracao-2 {
+                transform-origin: 100px 100px;
+                animation: espiral-2 4.2s ease-in-out infinite;
+              }
+
+              @keyframes girar-horario {
+                from {
+                  transform: rotate(0deg);
+                }
+                to {
+                  transform: rotate(360deg);
+                }
+              }
+
+              @keyframes girar-antihorario {
+                from {
+                  transform: rotate(360deg);
+                }
+                to {
+                  transform: rotate(0deg);
+                }
+              }
+
+              @keyframes pulsar-nucleo {
+                0%, 100% {
+                  transform: scale(1);
+                }
+                50% {
+                  transform: scale(1.08);
+                }
+              }
+
+              @keyframes espiral-1 {
+                0% {
+                  transform: rotate(0deg) scale(1);
+                  opacity: 0.95;
+                }
+                70% {
+                  transform: rotate(260deg) scale(0.55);
+                  opacity: 0.85;
+                }
+                100% {
+                  transform: rotate(360deg) scale(0.15);
+                  opacity: 0;
+                }
+              }
+
+              @keyframes espiral-2 {
+                0% {
+                  transform: rotate(180deg) scale(1);
+                  opacity: 0.9;
+                }
+                70% {
+                  transform: rotate(440deg) scale(0.5);
+                  opacity: 0.8;
+                }
+                100% {
+                  transform: rotate(540deg) scale(0.15);
+                  opacity: 0;
+                }
+              }
+            </style>
+
+            <circle cx="100" cy="100" r="84" fill="#0f172a" opacity="0.25" />
+
+            <g class="anel-externo">
+              <circle cx="100" cy="24" r="14" fill="#dc2626" opacity="0.9" />
+              <circle cx="172" cy="84" r="12" fill="#0284c7" opacity="0.9" />
+              <circle cx="146" cy="166" r="15" fill="#7c4a2d" opacity="0.95" />
+              <circle cx="42" cy="154" r="12" fill="#0284c7" opacity="0.85" />
+              <circle cx="26" cy="76" r="13" fill="#dc2626" opacity="0.85" />
+            </g>
+
+            <g class="anel-interno">
+              <circle cx="100" cy="46" r="10" fill="#7c4a2d" />
+              <circle cx="150" cy="100" r="9" fill="#0284c7" />
+              <circle cx="100" cy="154" r="11" fill="#dc2626" />
+              <circle cx="48" cy="100" r="9" fill="#09090b" />
+            </g>
+
+            <g class="particula-atracao-1">
+              <circle cx="100" cy="36" r="6.5" fill="#dc2626" />
+              <circle cx="158" cy="134" r="6" fill="#0284c7" />
+            </g>
+
+            <g class="particula-atracao-2">
+              <circle cx="100" cy="38" r="6.5" fill="#7c4a2d" />
+              <circle cx="44" cy="72" r="6" fill="#09090b" />
+            </g>
+
+            <g class="nucleo-buraco">
+              <circle cx="100" cy="100" r="34" fill="none" stroke="#0284c7" stroke-width="4" opacity="0.8" />
+              <circle cx="100" cy="100" r="30" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="14 8" />
+              <circle cx="100" cy="100" r="26" fill="#09090b" />
+            </g>
+          </svg>
+        </div>
+        <p>Buraco negro</p>
+      </article>
+
+      <article class="card">
+        <div class="circulo">
+          <svg class="animacao-naufragio" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Onda no mar com barco inclinando e afundando">
+            <style>
+              .animacao-naufragio {
+                width: 100%;
+                height: 100%;
+                display: block;
+              }
+
+              .barco-afundando {
+                transform-origin: 96px 112px;
+                animation: afundar-barco 4.5s ease-in-out infinite;
+              }
+
+              .onda-frente {
+                animation: mover-onda-frente 2.2s ease-in-out infinite;
+              }
+
+              .onda-tras {
+                animation: mover-onda-tras 3s ease-in-out infinite;
+              }
+
+              @keyframes afundar-barco {
+                0% {
+                  transform: translate(0px, 0px) rotate(-6deg);
+                  opacity: 1;
+                }
+                45% {
+                  transform: translate(6px, 14px) rotate(-24deg);
+                  opacity: 0.95;
+                }
+                80% {
+                  transform: translate(12px, 34px) rotate(-42deg);
+                  opacity: 0.35;
+                }
+                100% {
+                  transform: translate(0px, 0px) rotate(-6deg);
+                  opacity: 1;
+                }
+              }
+
+              @keyframes mover-onda-frente {
+                0%, 100% {
+                  transform: translateX(-6px) translateY(0px);
+                }
+                50% {
+                  transform: translateX(8px) translateY(-4px);
+                }
+              }
+
+              @keyframes mover-onda-tras {
+                0%, 100% {
+                  transform: translateX(6px) translateY(0px);
+                }
+                50% {
+                  transform: translateX(-8px) translateY(3px);
+                }
+              }
+            </style>
+
+            <!-- Céu claro dentro do círculo -->
+            <rect x="0" y="0" width="200" height="120" fill="#e0f2fe" />
+
+            <!-- Onda de fundo -->
+            <path class="onda-tras" d="M-20 112 Q 25 90, 70 112 T 160 112 T 240 112 L 240 200 L -20 200 Z" fill="#0369a1" />
+
+            <!-- Barco inclinada e afundando -->
+            <g class="barco-afundando">
+              <!-- Mastro -->
+              <line x1="96" y1="62" x2="96" y2="108" stroke="#5c361d" stroke-width="4" stroke-linecap="round" />
+              <!-- Vela rasgada/inclinada -->
+              <polygon points="98,66 126,88 98,96" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <!-- Casco do barco -->
+              <path d="M58 106 L 134 106 L 120 126 L 74 126 Z" fill="#7c4a2d" stroke="#451a03" stroke-width="2" />
+            </g>
+
+            <!-- Onda principal batendo no mar -->
+            <path class="onda-frente" d="M-25 124 Q 20 98, 65 124 T 155 124 T 245 124 L 245 200 L -25 200 Z" fill="#0284c7" opacity="0.94" />
+            <path class="onda-frente" d="M-25 124 Q 20 98, 65 124 T 155 124 T 245 124" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.7" />
+          </svg>
+        </div>
+        <p>Barco naufragando</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="script/app.js" defer></script>
+</body>
+</html>
